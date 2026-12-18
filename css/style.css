@@ -727,6 +727,31 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* ===============================
+   13. Учебный блок проверки JavaScript (КР №4)
+   =============================== */
+.js-check {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.js-message {
+  margin: 0 0 var(--space-sm);
+  font-weight: 700;
+}
+
+.product-output {
+  margin: 0;
+  padding: var(--space-md);
+  overflow-x: auto;
+  color: #f9fafb;
+  background-color: #111827;
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+}
+
 /* Пользователь отключил анимации в ОС */
 @media (prefers-reduced-motion: reduce) {
   html {

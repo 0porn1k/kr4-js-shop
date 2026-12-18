@@ -90,7 +90,7 @@ const messageElement = document.querySelector('.js-message');
 const productOutputElement = document.querySelector('.product-output');
 
 if (messageElement) {
-  messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
+  messageElement.textContent = 'JavaScript подключён корректно: каталог, корзина и форма работают.';
 }
 
 if (productOutputElement) {
@@ -102,76 +102,70 @@ if (productOutputElement) {
   ].join('\n');
 }
 
-// Базовая логика модального окна заявки с главной страницы.
-const orderDialog = document.getElementById('order-dialog');
+// Тёмная тема: сохраняется в localStorage.
+(() => {
+  const THEME_KEY = 'kr4-js-shop-theme';
 
-if (orderDialog) {
-  const orderForm = document.getElementById('order-form');
-  const closeDialogButton = document.getElementById('close-order-dialog');
-  const closeDialogIconButton = document.getElementById('close-order-dialog-icon');
-  const selectedProductInput = document.getElementById('selected-product');
-  const formError = document.getElementById('order-form-error');
-  const successMessage = document.getElementById('success-message');
-  const orderButtons = document.querySelectorAll('[data-product][aria-haspopup="dialog"]');
-  let lastOpenButton = null;
-
-  orderButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      selectedProductInput.value = button.dataset.product;
-      lastOpenButton = button;
-      orderDialog.showModal();
-    });
-  });
-
-  [closeDialogButton, closeDialogIconButton].forEach((button) => {
-    if (button) {
-      button.addEventListener('click', () => {
-        orderDialog.close();
-      });
+  function getStoredTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (error) {
+      console.warn('Не удалось прочитать тему из localStorage:', error);
+      return null;
     }
-  });
+  }
 
-  orderDialog.addEventListener('close', () => {
-    if (formError) {
-      formError.hidden = true;
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      console.warn('Не удалось сохранить тему в localStorage:', error);
     }
-    if (lastOpenButton) {
-      lastOpenButton.focus();
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
     }
-  });
 
-  if (orderForm) {
-    orderForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const formElements = Array.from(orderForm.elements);
-
-      formElements.forEach((element) => {
-        if (element.willValidate) {
-          element.removeAttribute('aria-invalid');
-        }
-      });
-
-      if (!orderForm.checkValidity()) {
-        formElements.forEach((element) => {
-          if (element.willValidate && !element.checkValidity()) {
-            element.setAttribute('aria-invalid', 'true');
-          }
-        });
-        if (formError) {
-          formError.hidden = false;
-        }
-        orderForm.reportValidity();
-        return;
-      }
-
-      if (formError) {
-        formError.hidden = true;
-      }
-      if (successMessage) {
-        successMessage.hidden = false;
-      }
-      orderForm.reset();
-      orderDialog.close();
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      const isDark = theme === 'dark';
+      button.setAttribute('aria-pressed', String(isDark));
+      button.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
     });
   }
-}
+
+  const savedTheme = getStoredTheme() === 'dark' ? 'dark' : 'light';
+  applyTheme(savedTheme);
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      saveTheme(nextTheme);
+      applyTheme(nextTheme);
+    });
+  });
+})();
+
+// Проверка доступности data/products.json (при запуске через локальный сервер).
+(() => {
+  if (!['http:', 'https:'].includes(window.location.protocol)) {
+    return;
+  }
+
+  fetch('data/products.json')
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      return response.json();
+    })
+    .then((data) => {
+      console.log(`data/products.json успешно загружен: товаров — ${data.length}`);
+    })
+    .catch((error) => {
+      console.warn('Не удалось загрузить data/products.json:', error.message);
+    });
+})();

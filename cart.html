@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина товаров учебного интернет-магазина.">
+  <title>Корзина — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Адаптив: строго после style.css -->
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body id="top">
+  <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active site-nav__link--cart" href="cart.html" aria-current="page">Корзина <span class="cart-counter" data-cart-counter>0</span></a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Тёмная тема</button>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current" aria-current="page">Корзина</span>
+    </nav>
+
+    <section class="section">
+      <h1 class="section__title">Корзина</h1>
+      <p class="section__text">Добавленные товары сохраняются в корзине и в <code>localStorage</code>.</p>
+
+      <!-- Пустое состояние корзины -->
+      <div class="cart-empty" data-cart-empty hidden>
+        <p class="cart-empty__text">Ваша корзина пока пуста.</p>
+        <a class="button button--primary" href="catalog.html">Перейти в каталог</a>
+      </div>
+
+      <!-- Список товаров корзины (рендерится в js/cart.js) -->
+      <div class="cart-items" data-cart-container></div>
+
+      <!-- Итоги, промокод и действия -->
+      <section class="cart-summary" data-cart-summary hidden aria-labelledby="cart-summary-title">
+        <h2 class="cart-summary__title" id="cart-summary-title">Итог заказа</h2>
+
+        <dl class="cart-summary__list">
+          <div class="cart-summary__row">
+            <dt>Товары</dt>
+            <dd data-cart-subtotal>0 руб.</dd>
+          </div>
+          <div class="cart-summary__row">
+            <dt>Скидка по промокоду</dt>
+            <dd data-cart-discount>0 руб.</dd>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <dt>Итого</dt>
+            <dd data-cart-total>0 руб.</dd>
+          </div>
+        </dl>
+
+        <form class="promo-form" id="promo-form" novalidate>
+          <label class="promo-form__label" for="promo-code">Промокод</label>
+          <div class="promo-form__row">
+            <input class="promo-form__input" id="promo-code" name="promo" type="text" placeholder="SHOP10" autocomplete="off">
+            <button class="button button--secondary" type="submit">Применить</button>
+          </div>
+          <p class="promo-message" aria-live="polite"></p>
+          <p class="form-note">Учебные промокоды: <strong>SHOP10</strong> — 10%, <strong>SALE15</strong> — 15%.</p>
+        </form>
+
+        <div class="cart-summary__actions">
+          <a class="button button--primary" href="order.html">Оформить заявку</a>
+          <a class="button button--secondary" href="catalog.html">Продолжить покупки</a>
+          <button class="button button--secondary" type="button" data-action="clear-cart">Очистить корзину</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </div>
+  </footer>
+  <!-- Фиксированная кнопка (position: fixed) -->
+  <a class="back-to-top" href="#top" aria-label="Наверх, к началу страницы"><span aria-hidden="true">↑</span></a>
+</body>
+</html>

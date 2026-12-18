@@ -332,11 +332,15 @@ body {
   }
 
   .catalog-controls {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .catalog-controls__group:first-child {
     grid-column: auto;
+  }
+
+  .site-nav__list {
+    margin-top: 0;
   }
 
   .order-dialog {
@@ -378,5 +382,10 @@ body {
   .catalog-filters {
     position: sticky;
     top: 160px;
+  }
+
+  .catalog-controls {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
   }
 }

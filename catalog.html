@@ -9,7 +9,9 @@
   <!-- Адаптив: строго после style.css -->
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
   <script src="js/catalog.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body id="top">
   <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
@@ -24,13 +26,13 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="cart-counter" data-cart-counter>0</span></a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
         </ul>
       </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Тёмная тема</button>
     </div>
   </header>
 
@@ -45,7 +47,7 @@
       <h1 class="section__title">Каталог товаров</h1>
       <p class="section__text">
         Учебный каталог товаров для кухни, дома и электроники.
-        Используйте поиск, фильтр по категории и сортировку.
+        Используйте поиск, фильтр по категории, сортировку и избранное.
       </p>
     </section>
 
@@ -82,6 +84,12 @@
             <option value="title-asc">По названию А-Я</option>
           </select>
         </div>
+        <div class="catalog-controls__group catalog-controls__group--checkbox">
+          <label class="catalog-controls__checkbox-label" for="favorites-filter">
+            <input type="checkbox" id="favorites-filter">
+            Только избранное
+          </label>
+        </div>
       </section>
 
       <p class="catalog-count" aria-live="polite"></p>
@@ -89,6 +97,9 @@
 
       <!-- Карточки товаров создаются в js/catalog.js -->
       <div class="products-grid" data-products-container></div>
+
+      <!-- Пагинация -->
+      <nav class="pagination" data-pagination aria-label="Постраничная навигация каталога" hidden></nav>
     </section>
   </main>
 

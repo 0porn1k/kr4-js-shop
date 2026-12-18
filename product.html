@@ -4,10 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Подробная карточка товара: описание, характеристики и цена.">
-  <title>Товар 1 — Учебный интернет-магазин</title>
+  <title>Товар — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
   <!-- Адаптив: строго после style.css -->
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/product.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body id="top">
   <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
@@ -22,13 +26,13 @@
           <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--cart" href="cart.html">Корзина <span class="cart-counter" data-cart-counter>0</span></a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
-          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
         </ul>
       </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Тёмная тема</button>
     </div>
   </header>
 
@@ -36,25 +40,28 @@
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
       <a class="breadcrumbs__link breadcrumbs__link--middle" href="catalog.html">Каталог</a>
-      <span class="breadcrumbs__current" aria-current="page">Товар 1</span>
+      <span class="breadcrumbs__current" aria-current="page" data-product-crumb>Товар</span>
     </nav>
 
-    <!-- Блок подробной карточки товара -->
+    <!-- Блок подробной карточки товара: данные подставляются в js/product.js по параметру id -->
     <article class="product-details">
       <div class="product-details__media">
-        <span class="product-details__badge">Хит продаж</span>
-        <img class="product-details__image" src="images/product-1.svg" alt="Товар 1 — учебный товар, вид спереди" width="640" height="480">
+        <span class="product-details__badge" data-product-badge hidden>Скидка</span>
+        <img class="product-details__image" data-product-image src="images/product-1.svg" alt="Учебное изображение товара" width="640" height="480">
       </div>
 
       <div class="product-details__info">
-        <h1 class="product-details__title">Товар 1</h1>
-        <p class="product-details__description">
-          Подробное описание учебного товара. Здесь указываются назначение,
-          преимущества и основные особенности товара.
+        <h1 class="product-details__title" data-product-title>Кофемашина Barista Home</h1>
+        <p class="product-details__description" data-product-description>
+          Кофемашина для приготовления эспрессо и капучино дома.
         </p>
-        <p class="product-details__price">1000 руб.</p>
+        <p class="product-details__rating" data-product-rating>Рейтинг: ★ 4.7</p>
+        <p class="product-details__price" data-product-price>17 991 руб.</p>
+        <p class="product-details__old-price" data-product-old-price hidden>Старая цена: 19 990 руб.</p>
+        <p class="product-details__status" data-product-status>В наличии</p>
         <div class="product-details__actions">
-          <a class="button button--primary" href="order.html">Оформить заявку</a>
+          <button class="button button--primary" type="button" data-action="add-to-cart" data-product-add data-product-id="1">В корзину</button>
+          <a class="button button--secondary" href="order.html?product=1" data-product-order-link>Оформить заявку</a>
           <a class="button button--secondary" href="catalog.html">Назад в каталог</a>
         </div>
       </div>
@@ -73,14 +80,14 @@
             <th class="product-table__head" scope="col">Значение</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody data-product-table>
           <tr>
             <th class="product-table__cell product-table__cell--row" scope="row">Категория</th>
-            <td class="product-table__cell">Учебный товар</td>
+            <td class="product-table__cell">Кухня</td>
           </tr>
           <tr>
             <th class="product-table__cell product-table__cell--row" scope="row">Цена</th>
-            <td class="product-table__cell">1000 руб.</td>
+            <td class="product-table__cell">17 991 руб.</td>
           </tr>
           <tr>
             <th class="product-table__cell product-table__cell--row" scope="row">Наличие</th>

@@ -259,6 +259,17 @@ body {
   }
 }
 
+/* Управление каталогом: от 640px — 2 колонки */
+@media (min-width: 640px) {
+  .catalog-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .catalog-controls__group:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ===============================
    12. От 768px — планшет
    =============================== */
@@ -315,8 +326,17 @@ body {
   }
 
   .order-form__field--wide,
-  .order-form--page .order-form__actions {
+  .order-form--page .order-form__actions,
+  .order-form--page .order-form__message {
     grid-column: 1 / -1;
+  }
+
+  .catalog-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .catalog-controls__group:first-child {
+    grid-column: auto;
   }
 
   .order-dialog {

@@ -9,7 +9,7 @@
   <!-- Адаптив: строго после style.css -->
   <link rel="stylesheet" href="css/responsive.css">
   <script src="js/data.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/catalog.js" defer></script>
 </head>
 <body id="top">
   <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
@@ -44,85 +44,52 @@
     <section class="section">
       <h1 class="section__title">Каталог товаров</h1>
       <p class="section__text">
-        На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены фильтры, сортировка и более
-        подробные карточки.
+        Учебный каталог товаров для кухни, дома и электроники.
+        Используйте поиск, фильтр по категории и сортировку.
       </p>
     </section>
 
-    <!-- Grid-макет: фильтры + товары -->
-    <div class="catalog-layout">
-      <!-- Sticky-фильтр -->
-      <aside class="catalog-filters" aria-labelledby="catalog-filters-title">
-        <h2 class="catalog-filters__title" id="catalog-filters-title">Фильтры</h2>
+    <section class="section catalog-products" aria-labelledby="catalog-products-title">
+      <h2 class="catalog-products__title" id="catalog-products-title">Список товаров</h2>
 
-        <form class="filters-form" action="#" method="get">
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Категория</legend>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-
-            <label class="filters-form__label">
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
-          </fieldset>
-
-          <fieldset class="filters-form__group">
-            <legend class="filters-form__legend">Цена</legend>
-
-            <label class="filters-form__label" for="price-from">От</label>
-            <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
-            <label class="filters-form__label" for="price-to">До</label>
-            <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0" placeholder="5000">
-          </fieldset>
-
-          <button class="button button--primary" type="submit">Применить</button>
-        </form>
-      </aside>
-
-      <section class="catalog-products" aria-labelledby="catalog-products-title">
-        <h2 class="catalog-products__title" id="catalog-products-title">Список товаров</h2>
-
-        <!-- Тот же блок product-card, что и на главной -->
-        <div class="products-grid">
-          <article class="product-card product-card--featured">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/product-1.svg" alt="Товар 1 — учебный товар-хит продаж" width="640" height="480" loading="lazy">
-            <h3 class="product-card__title">Товар 1</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее<span class="visually-hidden"> о товаре 1</span></a>
-          </article>
-
-          <article class="product-card">
-            <img class="product-card__image" src="images/product-2.svg" alt="Товар 2 — учебный товар" width="640" height="480" loading="lazy">
-            <h3 class="product-card__title">Товар 2</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее<span class="visually-hidden"> о товаре 2</span></a>
-          </article>
-
-          <article class="product-card product-card--discount">
-            <span class="product-card__badge">Скидка</span>
-            <img class="product-card__image" src="images/product-3.svg" alt="Товар 3 — учебный товар со скидкой" width="640" height="480" loading="lazy">
-            <h3 class="product-card__title">Товар 3</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html">Подробнее<span class="visually-hidden"> о товаре 3</span></a>
-          </article>
+      <!-- Управление каталогом -->
+      <section class="catalog-controls" aria-label="Управление каталогом">
+        <div class="catalog-controls__group">
+          <label class="catalog-controls__label" for="catalog-search">Поиск товара</label>
+          <input
+            class="catalog-controls__input"
+            id="catalog-search"
+            type="search"
+            placeholder="Введите название товара"
+            autocomplete="off"
+          >
+        </div>
+        <div class="catalog-controls__group">
+          <label class="catalog-controls__label" for="category-filter">Категория</label>
+          <select class="catalog-controls__select" id="category-filter">
+            <option value="all">Все категории</option>
+            <option value="kitchen">Кухня</option>
+            <option value="home">Дом</option>
+            <option value="electronics">Электроника</option>
+          </select>
+        </div>
+        <div class="catalog-controls__group">
+          <label class="catalog-controls__label" for="sort-select">Сортировка</label>
+          <select class="catalog-controls__select" id="sort-select">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="title-asc">По названию А-Я</option>
+          </select>
         </div>
       </section>
-    </div>
+
+      <p class="catalog-count" aria-live="polite"></p>
+      <p class="catalog-empty" hidden>По выбранным условиям товары не найдены.</p>
+
+      <!-- Карточки товаров создаются в js/catalog.js -->
+      <div class="products-grid" data-products-container></div>
+    </section>
   </main>
 
   <footer class="site-footer">

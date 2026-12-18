@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Адаптив: строго после style.css -->
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/validation.js" defer></script>
 </head>
 <body id="top">
   <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
@@ -41,63 +42,55 @@
     <section class="section">
       <h1 class="section__title">Оформление заявки</h1>
       <p class="section__text">Заполните форму, и менеджер свяжется с вами.</p>
-      <p class="form-note" id="page-form-note">Поля, отмеченные звёздочкой (*), обязательны для заполнения.</p>
+      <p class="form-note" id="page-form-note">Поля, отмеченные звёздочкой (*), обязательны для заполнения. Проверка выполняется на стороне браузера в учебных целях.</p>
 
-      <!-- Тот же блок order-form, но на отдельной странице -->
-      <form class="order-form order-form--page" action="#" method="post" aria-describedby="page-form-note">
+      <!-- Форма заявки: проверяется в js/validation.js -->
+      <form class="order-form order-form--page" action="#" method="post" novalidate aria-describedby="page-form-note">
         <div class="order-form__field">
-          <label class="order-form__label" for="page-name">Имя *</label>
-          <input class="order-form__input" id="page-name" name="name" type="text" minlength="2" autocomplete="given-name" required>
+          <label class="order-form__label" for="order-name">Имя *</label>
+          <input class="order-form__input" id="order-name" name="name" type="text" autocomplete="given-name" placeholder="Введите ваше имя">
+          <p class="form-error" id="order-name-error"></p>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="page-email">E-mail *</label>
-          <input class="order-form__input" id="page-email" name="email" type="email" autocomplete="email" required>
+          <label class="order-form__label" for="order-email">E-mail *</label>
+          <input class="order-form__input" id="order-email" name="email" type="email" autocomplete="email" placeholder="example@mail.ru">
+          <p class="form-error" id="order-email-error"></p>
         </div>
 
         <div class="order-form__field">
-          <label class="order-form__label" for="page-phone">Телефон *</label>
+          <label class="order-form__label" for="order-phone">Телефон *</label>
           <input
             class="order-form__input"
-            id="page-phone"
+            id="order-phone"
             name="phone"
             type="tel"
+            inputmode="tel"
             placeholder="+7 (900) 000-00-00"
-            pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
             autocomplete="tel"
-            aria-describedby="page-phone-hint"
-            required
+            aria-describedby="order-phone-hint"
           >
-          <small class="order-form__hint" id="page-phone-hint">Формат: +7 (900) 000-00-00</small>
+          <small class="order-form__hint" id="order-phone-hint">11 цифр, номер начинается с 7 или 8</small>
+          <p class="form-error" id="order-phone-error"></p>
         </div>
 
-        <div class="order-form__field">
-          <label class="order-form__label" for="page-product">Товар *</label>
-          <select class="order-form__select" id="page-product" name="product" required>
-            <option value="">Выберите товар</option>
-            <option value="product-1">Товар 1</option>
-            <option value="product-2">Товар 2</option>
-            <option value="product-3">Товар 3</option>
-          </select>
-        </div>
-
-        <!-- --wide: на всю ширину сетки -->
         <div class="order-form__field order-form__field--wide">
-          <label class="order-form__label" for="page-comment">Комментарий</label>
-          <textarea class="order-form__textarea" id="page-comment" name="comment" rows="4"></textarea>
+          <label class="order-form__label" for="order-comment">Комментарий</label>
+          <textarea class="order-form__textarea" id="order-comment" name="comment" rows="4" placeholder="Укажите дополнительную информацию"></textarea>
         </div>
 
         <div class="order-form__field order-form__field--checkbox order-form__field--wide">
           <label class="order-form__checkbox-label">
-            <input class="order-form__checkbox" id="page-agreement" name="agreement" type="checkbox" required>
-            Я согласен на обработку данных *
+            <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox">
+            Я согласен на обработку данных
           </label>
         </div>
 
-        <div class="order-form__actions">
-          <button class="button button--secondary" type="reset">Очистить</button>
+        <div class="order-form__actions order-form__actions--wide">
           <button class="button button--primary" type="submit">Отправить заявку</button>
         </div>
+
+        <p class="form-message order-form__message" aria-live="polite"></p>
       </form>
     </section>
   </main>

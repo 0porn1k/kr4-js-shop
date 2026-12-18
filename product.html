@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Подробная карточка товара: описание, характеристики и цена.">
+  <title>Товар 1 — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Адаптив: строго после style.css -->
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="top">
+  <!-- Skip-link: быстрый переход к контенту с клавиатуры -->
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="product.html" aria-current="page">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#contacts">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link breadcrumbs__link--middle" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current" aria-current="page">Товар 1</span>
+    </nav>
+
+    <!-- Блок подробной карточки товара -->
+    <article class="product-details">
+      <div class="product-details__media">
+        <span class="product-details__badge">Хит продаж</span>
+        <img class="product-details__image" src="images/product-1.svg" alt="Товар 1 — учебный товар, вид спереди" width="640" height="480">
+      </div>
+
+      <div class="product-details__info">
+        <h1 class="product-details__title">Товар 1</h1>
+        <p class="product-details__description">
+          Подробное описание учебного товара. Здесь указываются назначение,
+          преимущества и основные особенности товара.
+        </p>
+        <p class="product-details__price">1000 руб.</p>
+        <div class="product-details__actions">
+          <a class="button button--primary" href="order.html">Оформить заявку</a>
+          <a class="button button--secondary" href="catalog.html">Назад в каталог</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="section">
+      <h2 class="section__title">Характеристики</h2>
+
+      <!-- Обёртка: скролл таблицы, а не страницы -->
+      <div class="table-wrapper" role="region" aria-labelledby="product-table-caption" tabindex="0">
+      <table class="product-table">
+        <caption class="product-table__caption" id="product-table-caption">Характеристики товара</caption>
+        <thead>
+          <tr>
+            <th class="product-table__head" scope="col">Параметр</th>
+            <th class="product-table__head" scope="col">Значение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th class="product-table__cell product-table__cell--row" scope="row">Категория</th>
+            <td class="product-table__cell">Учебный товар</td>
+          </tr>
+          <tr>
+            <th class="product-table__cell product-table__cell--row" scope="row">Цена</th>
+            <td class="product-table__cell">1000 руб.</td>
+          </tr>
+          <tr>
+            <th class="product-table__cell product-table__cell--row" scope="row">Наличие</th>
+            <td class="product-table__cell">В наличии</td>
+          </tr>
+          <tr>
+            <th class="product-table__cell product-table__cell--row" scope="row">Гарантия</th>
+            <td class="product-table__cell">12 месяцев</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__text">&copy; 2026 Учебный проект. Все права защищены.</p>
+      <p class="site-footer__text">Дисциплина: Фронтенд и бэкенд разработка</p>
+    </div>
+  </footer>
+  <!-- Фиксированная кнопка (position: fixed) -->
+  <a class="back-to-top" href="#top" aria-label="Наверх, к началу страницы"><span aria-hidden="true">↑</span></a>
+</body>
+</html>
